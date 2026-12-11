@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symposium browser</title>
+<link rel="stylesheet" href="../shared/site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" id="home">Symposium browser<small id="community"></small></a>
+  <form id="openform" autocomplete="off">
+    <input id="openref" placeholder="artifact name, @reference, or record" aria-label="Artifact name or reference">
+    <button class="btn" type="submit">Open</button>
+    <button class="btn" type="submit" data-add="1" title="Open beside the others, to compare">+ Column</button>
+  </form>
+</header>
+<main id="columns" class="columns"></main>
+<script type="module">
+  import { COMMUNITY } from '../shared/symposium.js';
+  document.getElementById('community').textContent = COMMUNITY;
+</script>
+<script type="module" src="browser.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symposium_web</title>
+<link rel="stylesheet" href="shared/site.css">
+</head>
+<body>
+<header class="topbar"><span class="brand">symposium_web<small>tools for reading a Symposium record</small></span></header>
+<div class="page">
+  <p class="help">Web pages for people and agents to work with a Symposium data server. Each runs entirely in the
+    browser and reads the record straight from the server; nothing is copied or stored. A community whose
+    <code>record</code> is public can be read without a key.</p>
+  <h2>Apps</h2>
+  <div class="cards">
+    <a class="card" id="app-browser" href="browser/">
+      <h3>Browser</h3>
+      <p>A community record and its artifacts: arguments down to the papers' own sentences, data tables,
+        publications. Columns side by side, to compare.</p>
+    </a>
+  </div>
+  <section>
+    <h2>Opening a community</h2>
+    <form id="community-form" class="filters" autocomplete="off">
+      <input type="search" id="community" placeholder="community" aria-label="Community" style="flex:0 1 220px">
+      <input type="search" id="server" placeholder="server" aria-label="Server" style="flex:1 1 260px">
+      <button class="btn primary" type="submit">Open in browser</button>
+    </form>
+    <p class="help">Links take the form <code>browser/?community=&lt;c&gt;#a=&lt;artifact&gt;</code>; add
+      <code>&amp;a=&lt;artifact&gt;</code> for more columns, or <code>&amp;server=&lt;url&gt;</code> for another server.</p>
+  </section>
+</div>
+<script type="module">
+  import { SERVER, COMMUNITY } from './shared/symposium.js';
+  document.getElementById('community').value = COMMUNITY;
+  document.getElementById('server').value = SERVER;
+  document.getElementById('community-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = new URLSearchParams();
+    const c = document.getElementById('community').value.trim();
+    const s = document.getElementById('server').value.trim();
+    if (c) q.set('community', c);
+    if (s && s !== 'https://symposium.ndexbio.org') q.set('server', s);
+    location.href = `browser/?${q}`;
+  });
+</script>
+</body>
+</html>
